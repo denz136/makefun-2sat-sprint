@@ -106,7 +106,9 @@ def run(inpath, outpath):
         f.write(b'\n'.join(out) + b'\n')
 
 if __name__ == '__main__':
-    d = os.listdir('/input') if os.path.isdir('/input') else []
-    for fn in d:
+    indir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    outdir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    d = os.listdir(indir) if os.path.isdir(indir) else []
+    for fn in sorted(d):
         if fn.endswith('.in'):
-            run('/input/'+fn, '/output/'+fn[:-3]+'.out')
+            run(os.path.join(indir, fn), os.path.join(outdir, fn[:-3]+'.out'))
